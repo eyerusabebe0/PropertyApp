@@ -142,7 +142,7 @@ function Property() {
             <p className="text-emerald-400 text-2xl font-bold">
               {property.price ? `${property.price} ETB` : "Price not available"}
             </p>
-            <p className="text-slate-500 text-sm">/ month</p>
+         
           </div>
         </div>
 
