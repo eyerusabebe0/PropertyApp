@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import API_URL from "../api";
 import {
   RefreshCw,
   Search,
@@ -30,10 +31,10 @@ function Admin() {
       if (!token) return navigate("/login");
 
       const [pRes, uRes] = await Promise.all([
-        fetch("http://localhost:5000/api/properties/admin/all", {
+       fetch(`${API_URL}/api/properties/admin/all`, {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch("http://localhost:5000/api/users/admin/all", {
+        fetch(`${API_URL}/api/users/admin/all`, {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);
@@ -53,7 +54,7 @@ function Admin() {
   const updateUserRole = async (id, role) => {
     const token = localStorage.getItem("token");
 
-    await fetch(`http://localhost:5000/api/admin/users/${id}/role`, {
+    await fetch(`${API_URL}/api/admin/users/${id}/role`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -69,7 +70,7 @@ function Admin() {
     if (!window.confirm("Delete user?")) return;
     const token = localStorage.getItem("token");
 
-    await fetch(`http://localhost:5000/api/admin/users/${id}`, {
+    await fetch(`${API_URL}/api/admin/users/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` }
     });

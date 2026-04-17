@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import API_URL from "../api";
 import { Search, MapPin, Heart, Home as HomeIcon, Filter } from "lucide-react";
 
 function Home() {
@@ -19,7 +20,7 @@ function Home() {
   const fetchProperties = async () => {
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:5000/api/properties");
+      const response = await fetch(`${API_URL}/api/properties`);
       if (!response.ok) throw new Error("Failed to fetch");
       const data = await response.json();
       setProperties(data);
@@ -35,7 +36,7 @@ function Home() {
     const token = localStorage.getItem("token");
     if (!token) return;
     try {
-      const response = await fetch("http://localhost:5000/api/users/favorites", {
+      const response = await fetch(`${API_URL}/api/users/favorites`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (response.ok) {
@@ -52,9 +53,7 @@ function Home() {
     const isFav = favorites.includes(propertyId);
 
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/users/favorites/${propertyId}`,
-        {
+      const response = await fetch(`${API_URL}/api/users/favorites/${propertyId}`, {
           method: isFav ? "DELETE" : "POST",
           headers: { Authorization: `Bearer ${token}` }
         }
@@ -74,7 +73,7 @@ function Home() {
       if (location) query.append("location", location);
       if (keyword) query.append("keyword", keyword);
 
-      const res = await fetch(`http://localhost:5000/api/properties?${query}`);
+      const res = await fetch(`${API_URL}/api/properties?${query}`);
       const data = await res.json();
       setProperties(data);
     } finally {

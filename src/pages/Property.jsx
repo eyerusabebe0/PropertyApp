@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import API_URL from "../api";
 import { MapPin, Heart, ArrowLeft, Phone, Mail, User } from "lucide-react";
 
 function Property() {
@@ -18,7 +19,7 @@ function Property() {
   const fetchPropertyDetail = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`http://localhost:5000/api/properties/${id}`);
+      const response = await fetch(`${API_URL}/api/properties/${id}`);
       if (!response.ok) throw new Error("Property not found");
 
       const data = await response.json();
@@ -34,7 +35,7 @@ function Property() {
     const token = localStorage.getItem("token");
     if (!token) return;
     try {
-      const response = await fetch("http://localhost:5000/api/users/favorites", {
+      const response = await fetch(`${API_URL}/api/users/favorites`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (response.ok) {
@@ -49,9 +50,7 @@ function Property() {
     if (!token) return alert("Please login first");
 
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/users/favorites/${id}`,
-        {
+      const response = await fetch(`${API_URL}/api/users/favorites/${id}`, {
           method: isFavorite ? "DELETE" : "POST",
           headers: { Authorization: `Bearer ${token}` }
         }

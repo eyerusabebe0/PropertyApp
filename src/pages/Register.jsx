@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_URL from "../api";
 import { Eye, EyeOff, User, Mail, Lock, Phone, CheckCircle } from "lucide-react";
 
 function Register() {
@@ -43,7 +44,7 @@ function Register() {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/api/auth/signup", {
+      const res = awaitfetch(`${API_URL}/api/auth/signup`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(form),

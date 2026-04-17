@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-
+import API_URL from "../api";
 function Owner() {
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,7 +25,7 @@ function Owner() {
       setLoading(true);
 
       const res = await fetch(
-        "http://localhost:5000/api/properties/owner",
+        `${API_URL}/api/properties/owner`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -69,9 +69,7 @@ function Owner() {
         return setError("Title, price and image are required");
       }
 
-      const res = await fetch(
-        "http://localhost:5000/api/properties",
-        {
+      const res = await fetch(`${API_URL}/api/properties`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -109,9 +107,7 @@ function Owner() {
     if (!window.confirm("Delete this property?")) return;
 
     try {
-      const res = await fetch(
-        `http://localhost:5000/api/properties/${id}`,
-        {
+      const res = await fetch(`${API_URL}/api/properties/${id}`, {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -130,9 +126,7 @@ function Owner() {
   // PUBLISH
   const handlePublish = async (id) => {
     try {
-      const res = await fetch(
-        `http://localhost:5000/api/properties/${id}/publish`,
-        {
+      const res = await fetch(`${API_URL}/api/properties/${id}/publish`, {
           method: "PATCH",
           headers: {
             Authorization: `Bearer ${token}`,
